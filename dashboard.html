@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Market Analyzer</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: space-between;
+    }
+    input, select, button {
+      padding: 10px;
+      width: 48%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    .chart-container {
+      margin-top: 30px;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Market Analyzer</h1>
+
+    <form id="profitForm">
+      <input type="text" id="product" placeholder="Enter Product Name" required>
+      <input type="number" id="quantity" placeholder="Enter Quantity (kg)" required>
+      <input type="text" id="baseDistrict" placeholder="Enter Your District" required>
+      <input type="number" id="transportCost" placeholder="Transport Cost (₹/km)" required>
+      <button type="submit">Generate Profit Report</button>
+    </form>
+
+    <table id="outputTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>District</th>
+          <th>Market Price (₹/kg)</th>
+          <th>Transport Cost (₹)</th>
+          <th>Net Profit (₹)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="chart-container" style="display:none;">
+      <canvas id="profitChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('profitChart');
+
+    document.getElementById("profitForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const districts = [
+        {name: "Bhopal", price: 50, distance: 10},
+        {name: "Indore", price: 55, distance: 15},
+        {name: "Gwalior", price: 60, distance: 25}
+      ];
+
+      const quantity = parseFloat(document.getElementById("quantity").value);
+      const transportCost = parseFloat(document.getElementById("transportCost").value);
+      const tbody = document.querySelector("#outputTable tbody");
+      tbody.innerHTML = "";
+
+      const districtNames = [];
+      const profits = [];
+
+      districts.forEach(d => {
+        const totalTransport = d.distance * transportCost;
+        const profit = (d.price * quantity) - totalTransport;
+        districtNames.push(d.name);
+        profits.push(profit);
+
+        const row = `<tr>
+          <td>${d.name}</td>
+          <td>${d.price}</td>
+          <td>${totalTransport}</td>
+          <td>${profit}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+
+      document.getElementById("outputTable").style.display = "table";
+      document.querySelector(".chart-container").style.display = "block";
+
+      // Destroy old chart if it exists
+      if (window.profitChart) {
+        window.profitChart.destroy();
+      }
+
+      // Create new Chart
+      window.profitChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: districtNames,
+          datasets: [{
+            label: 'Net Profit (₹)',
+            data: profits,
+            backgroundColor: ['#4CAF50', '#2196F3', '#FFC107'],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

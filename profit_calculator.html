@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Calculator | Smart Market Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🌾 Smart Market Analyzer</h1>
+  </header>
+
+  <main>
+    <div class="intro-box">
+      <h2>📊 Profit Calculator</h2>
+      <form action="backend/profit_action.php" method="POST" class="form-box">
+        <label>Product Name:</label><br>
+        <input type="text" name="product" required><br>
+
+        <label>Quantity (kg):</label><br>
+        <input type="number" name="quantity" required><br>
+
+        <label>Transport Cost per km (₹):</label><br>
+        <input type="number" name="cost" required><br>
+
+        <label>Base District:</label><br>
+        <input type="text" name="base" required><br>
+
+        <input type="submit" value="Find Best District" class="btn">
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>

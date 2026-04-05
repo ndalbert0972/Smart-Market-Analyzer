@@ -1,0 +1,186 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #d1f4d9, #b0e0e6);
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background-color: #2e8b57;
+  color: white;
+  padding: 25px 0;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.2em;
+}
+
+main {
+  margin-top: 60px;
+}
+
+.intro-box {
+  background-color: white;
+  width: 60%;
+  margin: auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-group {
+  margin-top: 20px;
+}
+
+.btn {
+  background-color: #2e8b57;
+  color: white;
+  padding: 10px 20px;
+  margin: 10px;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #206040;
+}
+
+footer {
+  margin-top: 70px;
+  padding: 15px;
+  background-color: #2e8b57;
+  color: white;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+}
+
+/* Login page CSS */
+
+.form-box input[type="email"],
+.form-box input[type="password"],
+.form-box input[type="text"] {
+  width: 70%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  font-size: 1em;
+}
+
+.form-box input[type="submit"] {
+  width: 50%;
+  cursor: pointer;
+}
+
+
+
+
+
+/* Registeration page CSS */
+/* 🌾 General Page Styling */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #d1f4d9, #b0e0e6);
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background-color: #2e8b57;
+  color: white;
+  padding: 25px 0;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.2em;
+}
+
+
+
+
+
+
+
+
+
+/* 📦 Registration Box */
+.register-box {
+  background-color: white;
+  width: 60%;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.register-box h2 {
+  margin-bottom: 20px;
+  color: #2e8b57;
+}
+
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="password"] {
+  width: 70%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  font-size: 1em;
+}
+
+.form-box input[type="submit"] {
+  width: 50%;
+  cursor: pointer;
+  background-color: #2e8b57;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.form-box input[type="submit"]:hover {
+  background-color: #206040;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #2e8b57;
+  color: white;
+  padding: 10px 20px;
+  margin: 10px;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #206040;
+}
+
+.home-btn {
+  background-color: #4682b4;
+}
+
+footer {
+  margin-top: 70px;
+  padding: 15px;
+  background-color: #2e8b57;
+  color: white;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+}
